@@ -1,0 +1,46 @@
+html, body {
+  overscroll-behavior: contain; /* or overscroll-behavior: none; */
+}
+.scroll_horizontal_inner{pointer-events: none}
+.scroll_horizontal_inner, .scroll_horizontal_track {display: flex}
+.scroll_horizontal_list{overflow: visible}
+.scroll_horizontal_list{margin-right: -100vw}
+.link-abs{pointer-events: auto}
+.swiper-container{overflow: visible}
+.loader{display: flex;}
+.page_code_wrap{display: none;}
+.grid-wrapper{display: none;}
+.scroll_section{visibility: hidden; position: absolute}
+.scroll_wrap{height: 100vh}
+
+/*/ Lenis Smooth Scroll /*/
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/*/ Code for Webflow Edidor /*/
+.w-editor {}
+
+/*/ Accordeon /*/
+.drawer-bottom{  
+	grid-template-rows: 0fr;
+}
+.w-editor .drawer-bottom{  
+	grid-template-rows: 1fr;
+}

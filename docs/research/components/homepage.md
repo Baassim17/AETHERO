@@ -1,0 +1,24 @@
+# Homepage Spec
+
+- Fidelity target: homepage-only visual clone of `https://www.normalcomputing.com/` as of April 7, 2026.
+- Fonts:
+  - Tobias for display headings.
+  - ABCDiatype for body and bold section copy.
+  - ABCDiatypeMono for labels, nav, metadata, and CTA text.
+- Color themes:
+  - Dark sections: `#1e1d1d` background, `#eceeef` text.
+  - Light sections: `#eceeef` background, `#1e1d1d` text.
+  - Beige showcase: `#fbfaf7`.
+  - Accent red: `#d61912`.
+- Assets:
+  - Four rotating hero images.
+  - EDA and ASIC logos plus product mockups.
+  - Showcase still frame.
+  - Chip background and autoplay MP4 for feature section.
+  - Two blog thumbnails and local SEO assets.
+- Required interactions:
+  - Hero image rotation.
+  - Sticky showcase visual.
+  - CTA hover inversion.
+- Missing due to tooling limitation:
+  - Browser screenshots and computed-style snapshots from a live automation pass.
