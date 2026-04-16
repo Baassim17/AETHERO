@@ -35,6 +35,12 @@ Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
 
+# Cache
+.cache/
+
+# Stray debug files
+scroll error*.jpg
+
 # Vercel
 .vercel
 
