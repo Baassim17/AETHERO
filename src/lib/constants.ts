@@ -1,13 +1,9 @@
 // Shared navigation constants used across the application
 
-export interface NavItem {
-  name: string;
-  href: string;
-}
+import type { NavItem } from '@/types';
 
 export const MAIN_NAV_ITEMS: NavItem[] = [
   { name: "Platform", href: "/platform" },
-  { name: "Research", href: "/research" },
   { name: "Writing", href: "/writing" },
   { name: "Solutions - OS", href: "/solutions/os" },
   { name: "Solutions - Chassis", href: "/solutions/chassis" },
@@ -16,7 +12,6 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
 
 export const MOBILE_NAV_ITEMS: NavItem[] = [
   { name: "Platform", href: "/platform" },
-  { name: "Research", href: "/research" },
   { name: "Writing", href: "/writing" },
   { name: "About", href: "/about" },
   { name: "Careers", href: "/careers" },

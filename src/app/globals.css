@@ -127,14 +127,8 @@
   }
 
   body {
-    @apply text-foreground;
-    background-color: #000; /* Force dark background for transitions */
+    @apply text-foreground bg-background;
     margin: 0;
-  }
-
-  /* Prevent white flash during page transitions - navbar specific */
-  nav {
-    background-color: rgba(0, 0, 0, 0.8);
   }
 
   a {
@@ -204,7 +198,7 @@
   }
 
   .aether-breadcrumb {
-    @apply flex items-center gap-4 text-muted-foreground font-mono text-xs tracking-widest uppercase;
+    @apply flex items-center gap-4 mt-8 text-muted-foreground font-mono text-xs tracking-widest uppercase;
   }
   
   .aether-dot-grid {
@@ -303,3 +297,21 @@ html.lenis, html.lenis body {
   animation: marquee 30s linear infinite;
 }
 
+/* ── GSAP Reveal Initial States (Prevent FOUC) ── */
+.js-enabled .gsap-reveal,
+.js-enabled .gsap-reveal-header,
+.js-enabled .word,
+.js-enabled #scroll-indicator,
+.js-enabled #hero-headline:not(.gsap-reveal-header):not(.gsap-reveal) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Ensure visibility is restored when GSAP starts */
+.gsap-reveal,
+.gsap-reveal-header,
+.word,
+#scroll-indicator,
+#hero-headline {
+  will-change: transform, opacity;
+}

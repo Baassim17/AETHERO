@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { Icons } from "@/components/aether/icons";
 import { GridSection } from "@/components/aether/LayoutGrid";
 import { getArticleBySlug } from "@/lib/articles";
+import { ShareButtons } from "@/components/aether/ShareButtons";
 
 export default function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
@@ -103,21 +104,7 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
           </div>
           
           {/* Share / Footer */}
-          <div className="max-w-3xl mx-auto mt-24 pt-12 border-t border-border flex flex-col md:flex-row items-center justify-between gap-8 gsap-reveal">
-            <div className="flex items-center gap-6">
-               <span className="font-mono text-[10px] uppercase text-muted-foreground tracking-widest font-bold">Share this article</span>
-               <div className="flex gap-4">
-                  {[1, 2, 3].map((i) => (
-                    <button key={i} className="w-10 h-10 border border-border rounded-full flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
-                       <Icons.logo className="w-4 h-4" />
-                    </button>
-                  ))}
-               </div>
-            </div>
-            <Link href="/writing" className="aether-btn-secondary">
-               View All writing
-            </Link>
-          </div>
+          <ShareButtons title={article.title} />
         </div>
       </GridSection>
 

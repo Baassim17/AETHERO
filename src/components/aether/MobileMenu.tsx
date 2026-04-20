@@ -9,9 +9,10 @@ import { Icons } from "./icons";
 interface MobileMenuProps {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
+  triggerRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
-export default function MobileMenu({ isOpen, setIsOpen }: MobileMenuProps) {
+export default function MobileMenu({ isOpen, setIsOpen, triggerRef }: MobileMenuProps) {
   return (
     <div
       className={cn(

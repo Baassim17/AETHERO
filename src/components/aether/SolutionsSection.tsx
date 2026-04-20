@@ -3,6 +3,8 @@
 import React from"react";
 import Image from"next/image";
 import Link from"next/link";
+import { Icons } from "./icons";
+import { ArrowBadge } from "./ArrowBadge";
 
 export default function SolutionsSection() {
   return (
@@ -30,26 +32,26 @@ export default function SolutionsSection() {
           <div className="flex flex-col md:border-r border-foreground/15 h-full border-b md:border-b-0 relative overflow-hidden">
             <div className="p-8 md:p-12 lg:p-16 flex-1 flex flex-col">
               {/* Header inside cell */}
-              <div className="flex justify-between items-start mb-12 w-full pr-8 md:pr-12 lg:pr-16">
+              <div className="flex justify-between items-start mb-12 w-full">
                 <div className="flex items-baseline">
                   <span className="text-primary font-black font-sans text-3xl tracking-tighter uppercase mr-2">AETHER</span>
                   <span className="text-black tracking-tight font-medium text-2xl uppercase">Atlas</span>
                 </div>
-                <Link href="/solutions/os" className="group flex items-center gap-2 text-[10px] font-sans font-bold uppercase tracking-widest mt-2 hover:text-primary transition-colors text-black/70 cursor-pointer">
+                <Link href="/solutions/os" className="group flex items-center font-mono text-[13px] font-semibold uppercase tracking-widest transition-colors leading-[1.4] w-fit mt-2 hover:text-primary text-black/70">
                   SOLUTIONS - OS
-                  <span className="bg-black/10 text-black px-1 py-0.5 leading-none font-bold group-hover:bg-primary group-hover:text-white transition-colors">↗</span>
+                  <ArrowBadge />
                 </Link>
               </div>
 
               {/* Description */}
-              <p className="font-sans font-semibold text-xl md:text-[22px] leading-snug mb-12 lg:mb-20 max-w-[420px] text-black pr-8 md:pr-12 lg:pr-16">
+              <p className="font-sans font-semibold text-xl md:text-[22px] leading-snug mb-16 lg:mb-20 max-w-[440px] text-black text-left">
                 Aether deploys continuous intelligence software to accelerate complex autonomous operations with zero intervention – all in one unified OS platform.
               </p>
 
               {/* Image Container with Industrial Inset Bezel */}
               <div className="mt-auto w-full aspect-[4/3] relative flex rounded-md shadow-[0_20px_50px_rgba(0,0,0,0.1)] overflow-hidden border border-black/10 bg-black/5 shadow-[inset_0_2px_12px_rgba(0,0,0,0.15)]">
                  <Image 
-                   src="/images/atlas_os_premium_ui.png" 
+                   src="/images/atlas_os_premium_ui.webp" 
                    alt="Atlas OS Premium Dashboard"
                    fill
                    className="object-cover hover:scale-[1.02] transition-transform duration-700 ease-in-out"
@@ -67,14 +69,14 @@ export default function SolutionsSection() {
                   <span className="text-primary font-black font-sans text-3xl tracking-tighter uppercase mr-2">AETHER</span>
                   <span className="text-black tracking-tight font-medium text-2xl uppercase">Titan</span>
                 </div>
-                <Link href="/solutions/chassis" className="group flex items-center gap-2 text-[10px] font-sans font-bold uppercase tracking-widest mt-2 hover:text-primary transition-colors text-black/70 cursor-pointer">
+                <Link href="/solutions/chassis" className="group flex items-center font-mono text-[13px] font-semibold uppercase tracking-widest transition-colors leading-[1.4] w-fit mt-2 hover:text-primary text-black/70">
                   SOLUTIONS - CHASSIS
-                  <span className="bg-black/10 text-black px-1 py-0.5 leading-none font-bold group-hover:bg-primary group-hover:text-white transition-colors">↗</span>
+                  <ArrowBadge />
                 </Link>
               </div>
 
               {/* Description */}
-              <p className="font-sans font-semibold text-xl md:text-[22px] leading-snug mb-16 max-w-[420px] text-black">
+              <p className="font-sans font-semibold text-xl md:text-[22px] leading-snug mb-16 lg:mb-20 max-w-[440px] text-black text-left">
                 With the help of Aether Atlas, and our closest deep-tech partners, we are forging highly articulate thermodynamic hardware that could enhance deployment efficiency by 1000x.
               </p>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import { useRef, useLayoutEffect } from "react";
 import RoboCanvas, { RoboCanvasHandle } from "./RoboCanvas";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
@@ -21,14 +21,14 @@ function TelemetryPanel({ stage, title, description, status, dataPoints, idx }: 
       data-index={idx}
     >
       <div className="scroll-panel-content relative z-20 max-w-2xl w-full md:w-[60%]">
-        <div className="bg-black/40 backdrop-blur-md border border-white/10 border-l-2 border-l-[#00E5FF] rounded-sm p-8 md:p-10 flex flex-col min-h-[340px] md:min-h-[380px]">
+          <div className="bg-black/40 backdrop-blur-md border border-white/10 border-l-2 border-l-[#00E5FF] rounded-sm p-6 sm:p-8 md:p-10 flex flex-col min-h-[300px] md:min-h-[380px]">
           <div className="flex items-center gap-6 mb-8">
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#00E5FF] font-bold">{stage}</span>
             <div className="h-px flex-1 bg-white/10" />
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/50">{status}</span>
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#00E5FF]">{status}</span>
           </div>
 
-          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05] mb-6 text-white drop-shadow-lg whitespace-nowrap">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.05] mb-6 text-white drop-shadow-lg whitespace-normal overflow-hidden">
             {title}
           </h2>
 
@@ -37,11 +37,11 @@ function TelemetryPanel({ stage, title, description, status, dataPoints, idx }: 
           </p>
 
           {dataPoints && (
-            <div className="pt-6 mt-auto border-t border-white/15 flex gap-12">
+            <div className="pt-6 mt-6 md:mt-auto border-t border-white/15 flex flex-wrap gap-x-12 gap-y-6">
               {dataPoints.map((dp, i) => (
-                <div key={i}>
+                <div key={i} className="min-w-[100px]">
                   <div className="font-mono text-[10px] uppercase tracking-wider text-white/50 mb-2">{dp.label}</div>
-                  <div className="font-mono text-xl text-white font-medium">{dp.value}</div>
+                  <div className="font-mono text-lg md:text-xl text-white font-medium">{dp.value}</div>
                 </div>
               ))}
             </div>
@@ -93,7 +93,7 @@ export default function HorizontalScrollSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const roboRef = useRef<RoboCanvasHandle>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const section = sectionRef.current;
@@ -124,8 +124,7 @@ export default function HorizontalScrollSection() {
         const content = panel.querySelector(".scroll-panel-content");
 
         if (content) {
-          gsap.fromTo(content,
-            { y: 60, opacity: 0 },
+          gsap.to(content,
             {
               y: 0,
               opacity: 1,

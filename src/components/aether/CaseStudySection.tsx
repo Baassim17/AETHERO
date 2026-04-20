@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from"react";
-import { cn } from"@/lib/utils";
-import Link from"next/link";
+import { useState, useRef, useEffect } from "react";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { CLOUDINARY } from "@/lib/urls";
 
-const videos = ["https://res.cloudinary.com/djkkxy6bz/video/upload/v1776007669/Robot_cleaning_Fukushima_202604122053_f6ektg.mp4","https://res.cloudinary.com/djkkxy6bz/video/upload/v1776008355/Robot_seals_leaking_202604122103_waogma.mp4"
-];
+const videos = CLOUDINARY.videos.caseStudy;
 
 export default function CaseStudySection() {
   const [activeVideo, setActiveVideo] = useState(0);
@@ -13,7 +13,6 @@ export default function CaseStudySection() {
   const video2Ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    // Attempt to play the initial video if perfectly muted to bypass strict block policies
     video1Ref.current?.play().catch(e => console.log('Autoplay deferred:', e));
   }, []);
 
@@ -35,21 +34,25 @@ export default function CaseStudySection() {
     <div className="flex flex-col w-full bg-[#0a0b0f]" id="deployments">
       
       {/* Fukushima Case Study */}
-      <section className="relative h-[100vh] min-h-[800px] w-full overflow-hidden border-b border-white/10 bg-black">
+      <section className="relative h-[100svh] min-h-[600px] md:min-h-[800px] w-full overflow-hidden border-b border-white/10 bg-black" suppressHydrationWarning>
         {/* Crossfade Videos */}
         <div className="absolute inset-0 bg-black pointer-events-none">
           <video 
             ref={video1Ref}
             src={videos[0]}
-            autoPlay muted playsInline preload="auto"
+            autoPlay muted playsInline preload="metadata"
             onEnded={() => handleEnded(0)}
+            onError={(e) => {}}
+            suppressHydrationWarning
             className={cn("absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ease-in-out", activeVideo === 0 ?"opacity-50" :"opacity-0")}
           />
           <video 
             ref={video2Ref}
             src={videos[1]}
-            muted playsInline preload="auto"
+            muted playsInline preload="metadata"
             onEnded={() => handleEnded(1)}
+            onError={(e) => {}}
+            suppressHydrationWarning
             className={cn("absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ease-in-out", activeVideo === 1 ?"opacity-50" :"opacity-0")}
           />
         </div>
@@ -79,12 +82,14 @@ export default function CaseStudySection() {
       </section>
 
       {/* Sea Level Case Study */}
-      <section className="relative h-[100vh] min-h-[800px] w-full overflow-hidden bg-black">
+      <section className="relative h-[100svh] min-h-[600px] md:min-h-[800px] w-full overflow-hidden bg-black" suppressHydrationWarning>
         {/* Looping Video Background */}
         <div className="absolute inset-0 bg-black pointer-events-none">
           <video 
-            src="https://res.cloudinary.com/djkkxy6bz/video/upload/v1776011164/Robotic_drone_repairs_202604122149_y1zvkb.mp4"
-            autoPlay muted playsInline loop preload="auto"
+            src={CLOUDINARY.videos.deepSea}
+            autoPlay muted playsInline loop preload="metadata"
+            onError={(e) => {}}
+            suppressHydrationWarning
             className="absolute inset-0 w-full h-full object-cover opacity-50"
           />
         </div>

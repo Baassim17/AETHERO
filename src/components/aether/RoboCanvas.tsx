@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useRef, useEffect, forwardRef, useImperativeHandle } from "react";
+import { useRef, useEffect, forwardRef, useImperativeHandle, useState } from "react";
 
 const frameCount = 240;
 const currentFrame = (index: number) => 
-  `/images/robo-frames/ezgif-frame-${index.toString().padStart(3, "0")}.jpg`;
+  `/images/robo-frames/ezgif-frame-${index.toString().padStart(3, "0")}.webp`;
 
 export interface RoboCanvasHandle {
   updateProgress: (progress: number) => void;
@@ -15,6 +15,8 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
   const contextRef = useRef<CanvasRenderingContext2D | null>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const lastFrameRef = useRef<number>(0);
+  const isMountedRef = useRef<boolean>(true);
+  const [isReady, setIsReady] = useState(false);
 
   const render = (index: number) => {
     const canvas = canvasRef.current;
@@ -22,21 +24,20 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
     if (!canvas || !context) return;
 
     const img = imagesRef.current[index];
-    if (!img || !img.complete) return;
+    if (!img) return;
 
-    const currentW = canvas.clientWidth;
-    const currentH = canvas.clientHeight;
-    
-    // Update canvas internal resolving dimensions only if layout shifts
-    if (canvas.width !== currentW || canvas.height !== currentH) {
-      canvas.width = currentW;
-      canvas.height = currentH;
+    if (!img.complete) {
+      img.onload = () => {
+        if (index === lastFrameRef.current && isMountedRef.current) {
+          render(index);
+        }
+      };
+      return;
     }
 
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = "high";
 
-    // Perfect 'object-cover' emulation with 10% overscan
     const baseRatio = Math.max(canvas.width / img.width, canvas.height / img.height);
     const zoomMultiplier = 1.10; 
     const ratio = baseRatio * zoomMultiplier;
@@ -51,59 +52,124 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
     context.drawImage(img, cx, cy, cw, ch);
   };
 
-  // Expose the progress update method to the parent
   useImperativeHandle(ref, () => ({
     updateProgress: (progress: number) => {
-      const frame = Math.round(progress * (frameCount - 1));
+      const frame = Math.max(0, Math.min(frameCount - 1, Math.round(progress * (frameCount - 1))));
       if (frame !== lastFrameRef.current) {
         lastFrameRef.current = frame;
-        render(frame);
+        requestAnimationFrame(() => render(frame));
       }
     }
   }));
 
   useEffect(() => {
-    // 1. Preload 240 frames immediately into memory
-    for (let i = 1; i <= frameCount; i++) {
-      const img = new Image();
-      img.src = currentFrame(i);
-      imagesRef.current.push(img);
-    }
-
+    isMountedRef.current = true;
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     const context = canvas.getContext("2d");
     if (!context) return;
     contextRef.current = context;
 
-    // Initial render
-    const initialRender = () => {
-      if (imagesRef.current[0].complete) {
-        render(0);
-      } else {
-        imagesRef.current[0].onload = () => render(0);
+    const preloadImages = () => {
+      // Always ensure the first image is loaded
+      if (!imagesRef.current[0]) {
+        const firstImg = new window.Image();
+        firstImg.src = currentFrame(1);
+        firstImg.onload = () => {
+          if (isMountedRef.current) {
+            setIsReady(true);
+            render(0);
+          }
+        };
+        imagesRef.current[0] = firstImg;
+      }
+
+      const isMobile = window.innerWidth < 768;
+      const step = isMobile ? 2 : 1; 
+      let i = 0;
+
+      const loadNextBatch = () => {
+        if (!isMountedRef.current) return;
+        let batchLoaded = 0;
+        const maxBatch = isMobile ? 3 : 10;
+        
+        while (batchLoaded < maxBatch && i < frameCount) {
+          if (!imagesRef.current[i]) {
+            // Optimization: skip some frames on mobile for faster initial load
+            if (step > 1 && i !== 0 && i !== frameCount - 1 && i % step !== 0) {
+              i++;
+              continue;
+            }
+            const img = new window.Image();
+            img.src = currentFrame(i + 1);
+            imagesRef.current[i] = img;
+            batchLoaded++;
+          }
+          i++;
+        }
+        
+        if (i < frameCount) {
+          setTimeout(loadNextBatch, isMobile ? 100 : 20);
+        }
+      };
+
+      loadNextBatch();
+    };
+
+    const preloadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          preloadImages();
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: "400px" } // Preload earlier
+    );
+
+    preloadObserver.observe(canvas);
+
+    const handleResize = (entries: ResizeObserverEntry[]) => {
+      for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+        if (width > 0 && height > 0) {
+          canvas.width = width;
+          canvas.height = height;
+          requestAnimationFrame(() => render(lastFrameRef.current));
+        }
       }
     };
 
-    initialRender();
-
-    const handleResize = () => {
-      render(lastFrameRef.current);
-    };
-    window.addEventListener("resize", handleResize);
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(canvas);
+    
+    // Initial size
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+       canvas.width = rect.width;
+       canvas.height = rect.height;
+       render(0);
+    }
 
     return () => {
-      window.removeEventListener("resize", handleResize);
+      isMountedRef.current = false;
+      resizeObserver.disconnect();
+      preloadObserver.disconnect();
     };
   }, []);
 
   return (
-    <canvas 
-      ref={canvasRef} 
-      className="w-full h-full object-cover"
-      style={{ display: 'block' }} 
-    />
+    <div className="w-full h-full relative bg-black">
+      {!isReady && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+        </div>
+      )}
+      <canvas 
+        ref={canvasRef} 
+        className="w-full h-full object-cover"
+        style={{ display: 'block' }} 
+      />
+    </div>
   );
 });
 

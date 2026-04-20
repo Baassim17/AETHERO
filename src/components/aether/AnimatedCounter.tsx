@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
@@ -23,7 +23,11 @@ export default function AnimatedCounter({
   decimals = 0 
 }: AnimatedCounterProps) {
   const counterRef = useRef<HTMLSpanElement>(null);
-  const [displayValue, setDisplayValue] = useState(prefix + "0" + suffix);
+  const initialFormatted = value.toLocaleString(undefined, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+  const [displayValue, setDisplayValue] = useState(prefix + initialFormatted + suffix);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -31,7 +35,7 @@ export default function AnimatedCounter({
     const obj = { val: 0 };
     
     const ctx = gsap.context(() => {
-      gsap.to(obj, {
+      gsap.fromTo(obj, { val: 0 }, {
         val: value,
         duration: duration,
         ease: "power3.out",

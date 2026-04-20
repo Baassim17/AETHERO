@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import AnimatedCounter from "./AnimatedCounter";
 
 export default function BlueprintSpecVisual() {
@@ -27,7 +24,7 @@ export default function BlueprintSpecVisual() {
          <div className="flex flex-col justify-center items-start border-b border-r border-white/10 relative p-4">
             <span className="text-white/30 font-mono text-[10px] tracking-widest uppercase mb-2 absolute top-0 left-0">Torque</span>
             <div className="flex items-baseline text-white">
-               <AnimatedCounter value={1200} duration={2} className="text-3xl sm:text-4xl lg:text-5xl font-mono text-primary mr-2" />
+               <AnimatedCounter value={1200} duration={2} className="text-3xl sm:text-4xl lg:text-4xl font-mono text-primary mr-2" />
                <span className="text-xs font-mono text-white/50">NM</span>
             </div>
          </div>
@@ -35,7 +32,7 @@ export default function BlueprintSpecVisual() {
          <div className="flex flex-col justify-center items-start border-b border-white/10 relative p-4">
             <span className="text-white/30 font-mono text-[10px] tracking-widest uppercase mb-2 absolute top-0 left-0">Pressure</span>
             <div className="flex items-baseline text-white">
-               <AnimatedCounter value={400} duration={2} className="text-3xl sm:text-4xl lg:text-5xl font-mono text-primary mr-2" />
+               <AnimatedCounter value={400} duration={2} className="text-3xl sm:text-4xl lg:text-4xl font-mono text-primary mr-2" />
                <span className="text-xs font-mono text-white/50">ATM</span>
             </div>
          </div>
@@ -43,7 +40,7 @@ export default function BlueprintSpecVisual() {
          <div className="flex flex-col justify-center items-start border-r border-white/10 relative p-4">
             <span className="text-white/30 font-mono text-[10px] tracking-widest uppercase mb-2 absolute top-0 left-0">Radiation</span>
             <div className="flex items-baseline text-white">
-               <AnimatedCounter value={1000} duration={2} className="text-3xl sm:text-4xl lg:text-5xl font-mono text-primary mr-2" suffix="+" />
+               <AnimatedCounter value={1000} duration={2} className="text-3xl sm:text-4xl lg:text-4xl font-mono text-primary mr-2" suffix="+" />
                <span className="text-xs font-mono text-white/50">RAD/HR</span>
             </div>
          </div>
@@ -51,7 +48,7 @@ export default function BlueprintSpecVisual() {
          <div className="flex flex-col justify-center items-start relative p-4">
             <span className="text-white/30 font-mono text-[10px] tracking-widest uppercase mb-2 absolute top-0 left-0">Mobility</span>
             <div className="flex items-baseline text-white">
-               <AnimatedCounter value={32} duration={2} className="text-3xl sm:text-4xl lg:text-5xl font-mono text-primary mr-2" />
+               <AnimatedCounter value={32} duration={2} className="text-3xl sm:text-4xl lg:text-4xl font-mono text-primary mr-2" />
                <span className="text-xs font-mono text-white/50">DOF</span>
             </div>
          </div>
