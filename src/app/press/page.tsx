@@ -30,7 +30,7 @@ export default function PressPage() {
   return (
     <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px]">
       <HydrationSafeWrapper>
-        {/* Press Hero */}
+        
         <GridSection className="pt-24 pb-32">
           <div className="absolute top-0 left-0 right-0 bottom-0 aether-dot-grid opacity-30 pointer-events-none" />
           <div className="px-6 md:px-12 lg:px-24 relative z-10">
@@ -56,7 +56,7 @@ export default function PressPage() {
           </div>
         </GridSection>
 
-        {/* Press Releases List */}
+        
         <GridSection borderBottom={true} className="bg-card/30">
           <div className="px-6 md:px-12 lg:px-24 py-24 w-full">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
@@ -101,12 +101,12 @@ export default function PressPage() {
           </div>
         </GridSection>
 
-        {/* Assets & Contact */}
+        
         <GridSection borderBottom={false} className="pb-24 md:pb-32">
           <div className="px-6 md:px-12 lg:px-24 py-24 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-32">
               
-              {/* Media Kit */}
+              
               <div className="space-y-8 gsap-reveal">
                 <div className="aether-label">Resources</div>
                 <h2 className="text-3xl md:text-5xl font-sans font-medium">Media Kit</h2>
@@ -120,7 +120,7 @@ export default function PressPage() {
                 </button>
               </div>
 
-              {/* Contact */}
+              
               <div className="bg-muted p-10 md:p-16 rounded-3xl border border-border flex flex-col justify-center gsap-reveal">
                 <h3 className="text-2xl font-sans font-medium mb-6">Media Inquiries</h3>
                 <p className="text-muted-foreground mb-10 leading-relaxed max-w-sm">

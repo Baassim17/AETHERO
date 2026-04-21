@@ -3,14 +3,12 @@ import Link from "next/link";
 import { ARTICLES } from "@/lib/articles";
 import { Icons } from "./icons";
 
-// Featured articles: first 4 from the data source
 const insights = ARTICLES.slice(0, 4);
 
 export default function InsightsSection() {
   return (
     <section className="py-24 md:py-32 bg-background text-foreground overflow-hidden" id="about">
       <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
-        {/* Header Block */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
           <div className="max-w-3xl">
             <div className="flex items-center gap-4 mb-6">
@@ -32,15 +30,13 @@ export default function InsightsSection() {
           </Link>
         </div>
 
-        {/* Minimal Grid Redesign */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {insights.map((item, idx) => (
             <Link 
               key={idx} 
               href={`/writing/${item.slug}`}
-              className="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-[#0a0b0f] transition-transform duration-500 hover:-translate-y-2 shadow-2xl shadow-black/5"
+              className="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-surface-dark transition-transform duration-500 hover:-translate-y-2 shadow-2xl shadow-black/5"
             >
-              {/* Static Background Image with subtle parallax on hover */}
               <Image 
                 src={item.image} 
                 alt={item.title}
@@ -49,10 +45,8 @@ export default function InsightsSection() {
                 className="object-cover opacity-50 group-hover:scale-110 group-hover:opacity-70 transition-all duration-700 ease-out" 
               />
               
-              {/* Dynamic Overlay Gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
               
-              {/* Content Overlay */}
               <div className="absolute inset-0 p-8 flex flex-col justify-end">
                 <div className="space-y-4">
                   <div className="flex items-center text-[10px] font-mono uppercase tracking-widest text-primary font-bold">
@@ -70,7 +64,6 @@ export default function InsightsSection() {
                 </div>
               </div>
 
-              {/* Architectural Border Line */}
               <div className="absolute inset-0 border border-white/5 group-hover:border-primary/20 transition-colors pointer-events-none rounded-2xl" />
             </Link>
           ))}

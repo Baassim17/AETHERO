@@ -1,26 +1,16 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { CLOUDINARY } from "@/lib/urls";
-import Link from "next/link";
-import { ArrowBadge } from "./ArrowBadge";
-import HydrationSafeWrapper from "./HydrationSafeWrapper";
+import { MEDIA } from "@/lib/urls";
 import { cn } from "@/lib/utils";
 
-const VIDEOS = CLOUDINARY.videos.hero;
+const VIDEOS = MEDIA.videos.hero;
 
 export default function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    
     videoRefs.current.forEach((vid, idx) => {
       if (vid) {
         vid.playbackRate = 0.8;
@@ -28,9 +18,7 @@ export default function HeroSection() {
           vid.currentTime = 0;
           const playPromise = vid.play();
           if (playPromise !== undefined) {
-             playPromise.catch(() => {
-                // Autoplay was prevented
-             });
+playPromise.catch(() => {});
           }
         } else {
           setTimeout(() => {
@@ -39,7 +27,7 @@ export default function HeroSection() {
         }
       }
     });
-  }, [activeIndex, mounted]);
+  }, [activeIndex]);
 
   const handleVideoEnded = () => {
     setActiveIndex((prev) => (prev + 1) % VIDEOS.length);
@@ -85,7 +73,7 @@ export default function HeroSection() {
                   </span>
                   <span className="block overflow-hidden sm:whitespace-nowrap">
                      <span className="inline-block word">{line2Part1}</span>{" "}
-                     <span className="inline-block word text-[#00E5FF] italic">{line2Part2}</span>
+                     <span className="inline-block word text-cyan italic">{line2Part2}</span>
                   </span>
                </h1>
             </div>

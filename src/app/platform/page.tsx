@@ -6,14 +6,24 @@ import { GridSection } from "@/components/aether/LayoutGrid";
 import OSDashboardVisual from "@/components/aether/OSDashboardVisual";
 import BlueprintSpecVisual from "@/components/aether/BlueprintSpecVisual";
 import HydrationSafeWrapper from "@/components/aether/HydrationSafeWrapper";
+import { useEffect } from "react";
 
 export default function PlatformPage() {
+  useEffect(() => {
+    // When leaving the Platform page, set a flag to force return to hero on Home
+    return () => {
+      try {
+        sessionStorage.setItem('aether-back-from-platform', 'true');
+      } catch (e) {}
+    };
+  }, []);
+
   return (
     <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px]">
       <HydrationSafeWrapper>
-        {/* Platform Hero */}
+        
         <GridSection className="pt-24 pb-32">
-          {/* Subtle ambient gradient */}
+          
           <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/[0.03] pointer-events-none" />
           <div className="px-6 md:px-12 lg:px-24">
             <div className="max-w-4xl relative z-10 gsap-reveal-header">
@@ -52,7 +62,7 @@ export default function PlatformPage() {
           </div>
         </GridSection>
 
-        {/* OS Section */}
+        
         <GridSection className="bg-card pb-24 md:pb-32" id="software">
           <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[400px] md:min-h-[600px]">
             <div className="p-8 md:p-12 lg:p-24 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-center">
@@ -108,7 +118,6 @@ export default function PlatformPage() {
             </div>
 
             <div className="bg-muted w-full flex items-center justify-center p-8 md:p-16 lg:p-24 relative overflow-hidden group min-h-[300px] md:min-h-[500px]">
-              {/* Architectural grid overlay */}
               <div className="absolute top-[288px] left-0 right-0 bottom-0 aether-dot-grid opacity-50 mix-blend-multiply" />
               <div className="w-full aspect-[4/3] max-w-lg relative z-10 shadow-2xl rounded-2xl group-hover:-translate-y-2 transition-transform duration-700">
                 <OSDashboardVisual />
@@ -117,11 +126,10 @@ export default function PlatformPage() {
           </div>
         </GridSection>
 
-        {/* Chassis Section */}
+        
         <GridSection id="hardware" className="pb-24 md:pb-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[400px] md:min-h-[600px] flex-col-reverse lg:flex-row">
             <div className="bg-muted w-full flex items-center justify-center p-8 md:p-16 lg:p-24 relative overflow-hidden group order-2 lg:order-1 border-t lg:border-t-0 lg:border-r border-border min-h-[300px] md:min-h-[500px]">
-              {/* Architectural grid overlay */}
               <div className="absolute top-[288px] left-0 right-0 bottom-0 aether-dot-grid opacity-50 mix-blend-multiply" />
               <div className="w-full aspect-[4/3] max-w-lg relative z-10 shadow-2xl rounded-2xl group-hover:-translate-y-2 transition-transform duration-700">
                 <BlueprintSpecVisual />

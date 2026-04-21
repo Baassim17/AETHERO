@@ -16,7 +16,7 @@ export default function MobileMenu({ isOpen, setIsOpen, triggerRef }: MobileMenu
   return (
     <div
       className={cn(
-        "fixed inset-0 bg-background z-40 transition-transform duration-500 ease-in-out transform flex flex-col justify-center px-8",
+        "fixed inset-0 bg-background z-[10002] transition-transform duration-500 ease-in-out transform flex flex-col justify-center px-8",
         isOpen ? "translate-x-0" : "translate-x-full"
       )}
     >

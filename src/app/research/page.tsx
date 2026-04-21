@@ -8,9 +8,9 @@ import { RESEARCH_PAPERS } from "@/lib/research";
 
 export default function ResearchPage() {
   return (
-    <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px] md:pt-[180px]">
+    <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px]">
       <HydrationSafeWrapper>
-        {/* Research Hero */}
+        
         <GridSection className="pt-24 pb-32">
           <div className="px-6 md:px-12 lg:px-24">
             <div className="max-w-4xl gsap-reveal-header" id="hero-headline">
@@ -40,7 +40,7 @@ export default function ResearchPage() {
           </div>
         </GridSection>
 
-        {/* Publications List */}
+        
         <section className="py-24 px-6 md:px-12 lg:px-24 border-b border-border bg-card">
           <div className="max-w-7xl mx-auto">
             <div className="gsap-reveal">

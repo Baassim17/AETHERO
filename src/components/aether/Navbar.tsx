@@ -23,11 +23,13 @@ export default function Navbar() {
 
   const showGlassBackground = isHomePage;
 
-  const navClasses = !mounted
-    ? "bg-black/80 backdrop-blur-md border-b border-white/10 text-white"
-    : isHomePage
-      ? "bg-transparent border-b border-transparent mix-blend-difference text-white"
-      : "bg-background/80 backdrop-blur-md border-b border-border text-foreground";
+  const navClasses = isHomePage
+    ? (mounted 
+        ? "bg-transparent border-b border-transparent mix-blend-difference text-white" 
+        : "bg-transparent border-b border-transparent text-white")
+    : (mounted
+        ? "bg-background/80 backdrop-blur-md border-b border-border text-foreground"
+        : "bg-background backdrop-blur-md border-b border-border text-foreground");
 
   return (
     <>
@@ -49,7 +51,6 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Desktop Nav */}
         <div className="hidden md:flex flex-col space-y-0.5 absolute left-64 top-6 group/list">
           {MAIN_NAV_ITEMS.map((item) => (
             <Link
@@ -70,7 +71,6 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* CTA & Mobile Toggle */}
         <div className="flex items-center md:items-start space-x-6 z-50 md:mt-2">
           <Link
             href="/demo"
@@ -78,7 +78,7 @@ export default function Navbar() {
             className={cn(
               "hidden md:flex items-center font-mono text-[13px] font-semibold uppercase tracking-widest transition-colors leading-[1.4] group",
               showGlassBackground
-                ? "text-white hover:text-[#00E5FF]"
+                ? "text-white hover:text-cyan"
                 : "text-foreground hover:text-primary font-mono",
             )}
           >
@@ -125,7 +125,6 @@ export default function Navbar() {
       <MobileMenu
         isOpen={isMobileMenuOpen}
         setIsOpen={setIsMobileMenuOpen}
-        triggerRef={hamburgerRef}
       />
     </>
   );

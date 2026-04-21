@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { gsap } from "gsap";
+import { gsap } from "@/lib/gsap-init";
 
 interface HotSpot {
   id: number;
@@ -16,7 +16,6 @@ export default function RadiationMappingVisual() {
   const scanCircleRef = useRef<HTMLDivElement>(null);
   const [hotSpots, setHotSpots] = useState<HotSpot[]>([]);
   const hotSpotIdRef = useRef(0);
-
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

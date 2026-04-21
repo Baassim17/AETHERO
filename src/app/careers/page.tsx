@@ -12,7 +12,6 @@ export default function CareersPage() {
   return (
     <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px]">
       <HydrationSafeWrapper>
-        {/* Hero Section */}
         <GridSection className="pt-24 pb-32">
           <div className="absolute top-[288px] left-0 right-0 bottom-0 aether-dot-grid opacity-30 pointer-events-none" />
           <div className="px-6 md:px-12 lg:px-24">
@@ -43,7 +42,7 @@ export default function CareersPage() {
           </div>
         </GridSection>
 
-        {/* Open Roles Section */}
+        
         <GridSection className="bg-card">
           <div className="px-6 md:px-12 lg:px-24 py-24 w-full">
             <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-16 gap-4 gsap-reveal">

@@ -1,13 +1,13 @@
 "use client";
 
-import React from"react";
-import AnimatedCounter from"./AnimatedCounter";
+import React from "react";
+import AnimatedCounter from "./AnimatedCounter";
 
 export default function ProofOfScaleSection() {
   return (
     <section className="bg-[#f0f1f3] text-foreground w-full overflow-hidden border-t border-b border-foreground/15" id="impact">
       <div className="w-full">
-        {/* TOP ROW: Split Header */}
+        
         <div className="grid grid-cols-1 md:grid-cols-2 border-b border-foreground/15">
           <div className="p-8 md:p-12 lg:p-16 flex items-center border-b md:border-b-0 md:border-r border-foreground/15">
             <h2 className="font-sans font-medium text-3xl md:text-4xl tracking-tight leading-tight max-w-sm text-black">
@@ -21,9 +21,9 @@ export default function ProofOfScaleSection() {
           </div>
         </div>
 
-        {/* MIDDLE ROW: Oversized Metrics */}
+        
         <div className="grid grid-cols-1 md:grid-cols-2 border-b border-foreground/15">
-          {/* Depth Manifest */}
+          
           <div className="flex flex-col md:border-r border-foreground/15 h-full p-8 md:p-12 lg:p-16">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-black/40 mb-8">Operational Depth</span>
             
@@ -51,7 +51,7 @@ export default function ProofOfScaleSection() {
             </div>
           </div>
 
-          {/* Uptime Manifest */}
+          
           <div className="flex flex-col h-full p-8 md:p-12 lg:p-16">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-black/40 mb-8">Mission Uptime</span>
             
@@ -81,7 +81,7 @@ export default function ProofOfScaleSection() {
           </div>
         </div>
 
-        {/* SPEC STRIP ROW: Secondary Stats */}
+        
         <div className="grid grid-cols-3 border-b border-foreground/15">
           <div className="p-8 md:p-12 flex flex-col items-center text-center border-r border-foreground/15">
             <span className="font-mono text-2xl md:text-3xl text-black font-bold mb-2">180 kg</span>
@@ -97,7 +97,7 @@ export default function ProofOfScaleSection() {
           </div>
         </div>
 
-        {/* FOOTER ROW: Deployment Teaser */}
+        
         <div className="p-8 md:p-12 flex flex-col md:flex-row justify-between items-center gap-6 border-b border-foreground/15 grayscale opacity-30">
           <div className="flex items-center gap-4">
             <span className="font-mono text-[10px] uppercase tracking-widest font-black">Field Operations Summary</span>

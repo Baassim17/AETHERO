@@ -27,6 +27,8 @@
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
+  --color-surface-dark: var(--surface-dark);
+  --color-cyan: var(--cyan);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
@@ -80,6 +82,10 @@
   --sidebar-accent-foreground: #0a0b0f;
   --sidebar-border: #e2e8f0;
   --sidebar-ring: oklch(0.60 0.18 195);
+  --surface-dark: #0a0b0f;
+  --cyan: #00E5FF;
+  --nav-height-mobile: 72px;
+  --nav-height-desktop: 180px;
 }
 
 .dark {
@@ -114,6 +120,8 @@
   --sidebar-accent-foreground: #f8f9fa;
   --sidebar-border: #1e212f;
   --sidebar-ring: oklch(0.60 0.18 195);
+  --surface-dark: #0a0b0f;
+  --cyan: #00E5FF;
 }
 
 @layer base {
@@ -192,6 +200,10 @@
   .aether-btn-secondary {
     @apply inline-flex items-center justify-center bg-secondary text-secondary-foreground font-mono text-sm uppercase tracking-widest px-8 py-4 rounded-full transition-colors hover:bg-neutral-200 active:bg-neutral-300;
   }
+
+  .aether-btn-cyan {
+    @apply inline-flex items-center justify-center bg-cyan text-surface-dark font-mono text-sm uppercase tracking-widest px-8 py-4 rounded-full transition-transform hover:scale-105 active:scale-95;
+  }
   
   .aether-feature-card {
     @apply relative border border-border bg-card p-8 md:p-12 lg:p-16 transition-colors duration-500 hover:bg-muted/50;
@@ -214,6 +226,17 @@
 
 .animate-spin-slow {
   animation: spin-slow 12s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-20px) translateX(10px); }
+  50% { transform: translateY(-10px) translateX(20px); }
+  75% { transform: translateY(-30px) translateX(-10px); }
+}
+
+.animate-float {
+  animation: float 10s ease-in-out infinite;
 }
 
 /* Animations */
@@ -314,4 +337,13 @@ html.lenis, html.lenis body {
 #scroll-indicator,
 #hero-headline {
   will-change: transform, opacity;
+}
+
+.preloader-seen #aether-preloader {
+  display: none !important;
+}
+
+.preloader-loading #content-wrapper {
+  opacity: 0;
+  visibility: hidden;
 }

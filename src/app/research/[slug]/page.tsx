@@ -29,7 +29,7 @@ export default function ResearchPaperPage({
   return (
     <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px]">
       <HydrationSafeWrapper>
-        {/* Article Hero */}
+        
         <GridSection className="pt-24 pb-32">
           <div className="absolute top-[288px] left-0 right-0 bottom-0 aether-dot-grid opacity-30 pointer-events-none" />
           <div className="px-6 md:px-12 lg:px-24">
@@ -68,7 +68,7 @@ export default function ResearchPaperPage({
           </div>
         </GridSection>
 
-        {/* Featured Image */}
+        
         <GridSection borderBottom={false} className="bg-card">
           <div className="px-6 md:px-12 lg:px-24 py-12 w-full">
             <div className="relative w-full aspect-[21/9] bg-muted overflow-hidden border border-border gsap-reveal">
@@ -85,7 +85,7 @@ export default function ResearchPaperPage({
           </div>
         </GridSection>
 
-        {/* Article Content */}
+        
         <GridSection className="bg-background pt-24 pb-32">
           <div className="px-6 md:px-12 lg:px-24 w-full">
             <div className="max-w-3xl mx-auto">

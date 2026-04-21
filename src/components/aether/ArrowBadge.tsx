@@ -22,10 +22,10 @@ export const ArrowBadge = ({ text }: ArrowBadgeProps) => {
 
   return (
     <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded-full backdrop-blur-md">
-      <span className="font-mono text-[9px] md:text-[10px] uppercase tracking-widest text-[#00E5FF] font-medium">
+      <span className="font-mono text-[9px] md:text-[10px] uppercase tracking-widest text-cyan font-medium">
         {text}
       </span>
-      <span className="w-1 h-1 bg-[#00E5FF] rounded-full animate-pulse shadow-[0_0_8px_rgba(0,229,255,0.8)]" />
+      <span className="w-1 h-1 bg-cyan rounded-full animate-pulse shadow-[0_0_8px_rgba(0,229,255,0.8)]" />
     </div>
   );
 };

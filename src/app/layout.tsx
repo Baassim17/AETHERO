@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description:
     "Aether Robotics builds autonomous humanoid robots for hazardous industrial environments, nuclear decommissioning, deep-sea mining, and disaster response. Our Atlas continuous intelligence platform and Titan chassis redefine robotics.",
   alternates: {
-    canonical: "/",
+    canonical: "https://www.aetherrobotics.com",
   },
   icons: {
     icon: "/seo/favicon_light.webp",
@@ -29,22 +29,24 @@ export const metadata: Metadata = {
     title: "Aether Robotics",
     description:
       "Aether Robotics builds autonomous humanoid robots for hazardous industrial environments, nuclear decommissioning, deep-sea mining, and disaster response.",
-    images: ["/seo/og-home.webp"],
+    images: ["https://www.aetherrobotics.com/seo/og-home.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Aether Robotics",
     description:
       "Aether Robotics builds autonomous humanoid robots for hazardous industrial environments.",
-    images: ["/seo/og-home.webp"],
+    images: ["https://www.aetherrobotics.com/seo/og-home.webp"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
 import Navbar from "@/components/aether/Navbar";
 import FooterSection from "@/components/aether/FooterSection";
-import ClientAnimationWrapper from "@/components/aether/ClientAnimationWrapper";
-import KeyedContentWrapper from "@/components/aether/KeyedContentWrapper";
-import Preloader from "@/components/aether/Preloader";
+import ClientProviders from "@/components/aether/ClientProviders";
 
 export default function RootLayout({
   children,
@@ -58,20 +60,29 @@ export default function RootLayout({
       className={`${inter.variable} ${jetBrainsMono.variable}`}
     >
       <head>
+        <style>{`html, body { background: #0a0b0f !important; }`}</style>
         <script
           dangerouslySetInnerHTML={{
-            __html: `document.documentElement.className += ' js-enabled';`,
+            __html: `
+              document.documentElement.className += ' js-enabled';
+              try {
+                if (sessionStorage.getItem('aether-preloader-seen') === 'true') {
+                  document.documentElement.classList.add('preloader-seen');
+                } else {
+                  document.documentElement.classList.add('preloader-loading');
+                }
+              } catch (e) {}
+            `,
           }}
         />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        <div id="main-content-wrapper">
+        <div id="content-wrapper">
           <Navbar />
-          <KeyedContentWrapper>{children}</KeyedContentWrapper>
+          <main className="relative z-0">{children}</main>
           <FooterSection />
         </div>
-        <Preloader />
-        <ClientAnimationWrapper />
+<ClientProviders />
       </body>
     </html>
   );

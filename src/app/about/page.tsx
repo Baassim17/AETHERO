@@ -13,28 +13,28 @@ const FACILITIES = [
     title: "Aether Headquarters",
     subtitle: "San Francisco, CA",
     description: "Our primary R&D facility, designed for rapid iteration between software and hardware teams. The architecture reflects our philosophy: transparent, functional, and resilient.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+    image: "/images/about_hq.webp"
   },
   {
     id: "02",
     title: "Mechatronics Lab",
     subtitle: "Hardware Engineering",
     description: "Where the Titan chassis is born. Equipped with 5-axis CNC machines, radiation-hardened material testing chambers, and hyper-dense actuator assembly lines.",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop"
+    image: "/images/about_mechatronics.webp"
   },
   {
     id: "03",
     title: "Stress Testing Area",
     subtitle: "Quality Assurance",
     description: "Every unit undergoes extreme environmental simulation. We test for deep-sea hydrostatic pressure (400 ATM), extreme thermal variations, and ionizing radiation.",
-    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=2070&auto=format&fit=crop"
+    image: "/images/about_testing.webp"
   },
   {
     id: "04",
     title: "Atlas Core Servers",
     subtitle: "Inference Engine",
     description: "The central nervous system. Our on-premise compute cluster trains the foundational models that power the Atlas OS, compiling raw telemetry into spatial intelligence.",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2034&auto=format&fit=crop"
+    image: "/images/about_servers.webp"
   }
 ];
 
@@ -44,7 +44,6 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px]">
       <HydrationSafeWrapper>
-        {/* About Hero */}
         <GridSection className="pt-24 pb-32">
           <div className="absolute top-0 left-0 right-0 bottom-0 aether-dot-grid opacity-30 pointer-events-none" />
           <div className="px-6 md:px-12 lg:px-24 relative z-10">
@@ -71,11 +70,9 @@ export default function AboutPage() {
           </div>
         </GridSection>
 
-        {/* Mission & Stats */}
         <GridSection borderBottom={true} className="bg-card/50">
           <div className="px-6 md:px-12 lg:px-24 py-24 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-32">
-              {/* Mission */}
               <div className="flex flex-col justify-center space-y-8">
                 <div className="gsap-reveal">
                   <div className="aether-label mb-6">Our Mission</div>
@@ -104,7 +101,6 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* Stats Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 gsap-reveal">
                 {[
                   { value: "2024", label: "Founded" },
@@ -129,7 +125,6 @@ export default function AboutPage() {
           </div>
         </GridSection>
 
-        {/* Culture / Facility Carousel Section */}
         <GridSection borderBottom={false} className="pb-24 md:pb-32">
           <div className="px-6 md:px-12 lg:px-24 pt-24 w-full">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 gsap-reveal">
@@ -154,7 +149,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="relative w-full aspect-[4/3] md:aspect-[21/9] bg-[#0a0b0f] overflow-hidden rounded-3xl border border-border gsap-reveal shadow-2xl shadow-black/10 group">
+            <div className="relative w-full aspect-[4/3] md:aspect-[21/9] bg-surface-dark overflow-hidden rounded-3xl border border-border gsap-reveal shadow-2xl shadow-black/10 group">
               {FACILITIES.map((facility, idx) => (
                 <div 
                   key={facility.id}
@@ -183,7 +178,6 @@ export default function AboutPage() {
               ))}
             </div>
             
-            {/* Carousel Pagination Dots */}
             <div className="mt-8 flex justify-center gap-3 gsap-reveal">
               {FACILITIES.map((_, idx) => (
                 <button

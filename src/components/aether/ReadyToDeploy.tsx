@@ -7,11 +7,9 @@ import { ArrowBadge } from './ArrowBadge';
 
 export default function ReadyToDeploy() {
   return (
-    <GridSection className="bg-[#0a0b0f] text-white py-24 md:py-32 lg:py-48 relative overflow-hidden border-t border-white/[0.05]">
-      {/* Background Subtle Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#00E5FF]/5 to-transparent pointer-events-none" />
+    <GridSection className="bg-surface-dark text-white py-24 md:py-32 lg:py-48 relative overflow-hidden border-t border-white/[0.05]">
+      <div className="absolute inset-0 bg-gradient-to-b from-cyan/5 to-transparent pointer-events-none" />
       
-      {/* Corner Accents */}
       <div className="absolute top-0 left-0 w-32 h-32 border-t border-l border-white/[0.05]" />
       <div className="absolute bottom-0 right-0 w-32 h-32 border-b border-r border-white/[0.05]" />
       
@@ -30,7 +28,7 @@ export default function ReadyToDeploy() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 gsap-reveal">
-            <Link href="/demo" className="aether-btn-primary bg-[#00E5FF] text-black">
+            <Link href="/demo" className="aether-btn-cyan">
               Request Full Demo
             </Link>
             <Link href="/platform" className="aether-btn-secondary border border-white/20 hover:bg-white/5 transition-colors">
@@ -40,11 +38,10 @@ export default function ReadyToDeploy() {
         </div>
       </div>
       
-      {/* Visual Interest - Industrial Grid Dot */}
       <div className="absolute bottom-12 right-12 opacity-20 hidden md:block">
         <div className="grid grid-cols-4 gap-2">
           {Array.from({ length: 16 }).map((_, i) => (
-            <div key={i} className="w-1 h-1 bg-[#00E5FF] rounded-full" />
+            <div key={i} className="w-1 h-1 bg-cyan rounded-full" />
           ))}
         </div>
       </div>

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap-init";
 import { cn } from "@/lib/utils";
 
 interface AnimatedCounterProps {
@@ -23,41 +22,49 @@ export default function AnimatedCounter({
   decimals = 0 
 }: AnimatedCounterProps) {
   const counterRef = useRef<HTMLSpanElement>(null);
-  const initialFormatted = value.toLocaleString(undefined, {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
-  const [displayValue, setDisplayValue] = useState(prefix + initialFormatted + suffix);
+  const [displayValue, setDisplayValue] = useState(`${prefix}${0 .toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`);
+  const [mounted, setMounted] = useState(false);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    
-    const obj = { val: 0 };
-    
-    const ctx = gsap.context(() => {
-      gsap.fromTo(obj, { val: 0 }, {
-        val: value,
-        duration: duration,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: counterRef.current,
-          start: "top 85%",
-        },
-        onUpdate: () => {
-          const formatted = obj.val.toLocaleString(undefined, {
-            minimumFractionDigits: decimals,
-            maximumFractionDigits: decimals,
-          });
-          setDisplayValue(`${prefix}${formatted}${suffix}`);
-        }
-      });
-    }, counterRef);
+    setMounted(true);
+  }, []);
 
-    return () => ctx.revert();
-  }, [value, duration, decimals, prefix, suffix]);
+  useEffect(() => {
+    if (!mounted) return;
+    const el = counterRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasAnimated.current) {
+          hasAnimated.current = true;
+          observer.disconnect();
+
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: value,
+            duration: duration,
+            ease: "power3.out",
+            onUpdate: () => {
+              const formatted = obj.val.toLocaleString(undefined, {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals,
+              });
+              setDisplayValue(`${prefix}${formatted}${suffix}`);
+            },
+          });
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mounted, value, duration, decimals, prefix, suffix]);
 
   return (
-    <span ref={counterRef} className={cn("inline-block", className)}>
+    <span ref={counterRef} className={cn("inline-block tabular-nums", className)}>
       {displayValue}
     </span>
   );

@@ -32,7 +32,7 @@ export default function WritingPage() {
   return (
     <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px]">
       <HydrationSafeWrapper>
-        {/* Hero Section */}
+        
         <GridSection className="pt-24 pb-32">
           <div className="absolute top-[288px] left-0 right-0 bottom-0 aether-dot-grid opacity-30 pointer-events-none" />
           <div className="px-6 md:px-12 lg:px-24">
@@ -57,7 +57,7 @@ export default function WritingPage() {
                   and engineering philosophy.
                 </p>
               </div>
-              {/* Category Filter Bar */}
+
               <div
                 role="group"
                 aria-label="Filter articles by category"
@@ -84,7 +84,7 @@ export default function WritingPage() {
 
         <GridSection className="bg-card">
           <div className="px-6 md:px-12 lg:px-24 py-24 w-full">
-            {/* Featured Full Width Article */}
+            
             {FULL_WIDTH_ARTICLE && (
               <div className="mb-24 gsap-reveal">
                 <Link
@@ -101,7 +101,7 @@ export default function WritingPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent transition-opacity duration-700 opacity-80" />
 
-                    {/* Floating badge */}
+                    
                     <div className="absolute top-6 left-6 flex items-center gap-4">
                       <span className="bg-primary/90 backdrop-blur text-primary-foreground font-mono text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-sm shadow-xl">
                         {FULL_WIDTH_ARTICLE.category}
@@ -131,7 +131,7 @@ export default function WritingPage() {
               </div>
             )}
 
-            {/* Empty State */}
+            
             {filteredArticles.length === 0 && (
               <div className="text-center py-24">
                 <p className="aether-body text-muted-foreground">
@@ -140,7 +140,7 @@ export default function WritingPage() {
               </div>
             )}
 
-            {/* Standard Grid Articles */}
+            
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
               {GRID_ARTICLES.map((article) => (
                 <Link

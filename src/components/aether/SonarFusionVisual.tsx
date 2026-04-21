@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { gsap } from "gsap";
+import { gsap } from "@/lib/gsap-init";
 
 interface Ring {
   id: number;
@@ -14,12 +14,12 @@ export default function SonarFusionVisual() {
   const ringsRef = useRef<HTMLDivElement>(null);
   const [rings, setRings] = useState<Ring[]>([]);
   const ringIdRef = useRef(0);
-
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
     if (!containerRef.current || !scanLineRef.current) return;
+    const scanLine = scanLineRef.current;
 
     gsap.fromTo(
       scanLineRef.current,
@@ -45,14 +45,14 @@ export default function SonarFusionVisual() {
 
     return () => {
       clearInterval(interval);
-      gsap.killTweensOf(scanLineRef.current);
+      gsap.killTweensOf(scanLine);
     };
   }, []);
 
   return (
     <div 
       ref={containerRef}
-      className="aspect-[21/9] w-full bg-[#0a0b0f] rounded-[40px] relative overflow-hidden flex items-center justify-center border border-white/5 group"
+      className="aspect-[21/9] w-full bg-surface-dark rounded-[40px] relative overflow-hidden flex items-center justify-center border border-white/5 group"
     >
       <div className="absolute inset-0 z-0">
          <Image 
@@ -62,7 +62,7 @@ export default function SonarFusionVisual() {
            sizes="(max-width: 1024px) 100vw, 60vw"
            className="object-cover opacity-80 mix-blend-lighten scale-[1.02] group-hover:scale-105 transition-transform duration-[10s] ease-linear"
          />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0f] via-transparent to-[#0a0b0f]/40 opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-surface-dark via-transparent to-surface-dark/40 opacity-60" />
       </div>
 
       <div ref={ringsRef} className="absolute inset-0 z-10 overflow-hidden pointer-events-none">

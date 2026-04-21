@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { Icons } from "@/components/aether/icons";
 import { GridSection } from "@/components/aether/LayoutGrid";
 import HydrationSafeWrapper from "@/components/aether/HydrationSafeWrapper";
-import { OPEN_ROLES, getJobBySlug } from "@/lib/careers";
+import { getJobBySlug } from "@/lib/careers";
 
 export default function JobApplicationPage({
   params,
@@ -35,7 +35,7 @@ export default function JobApplicationPage({
   return (
     <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px]">
       <HydrationSafeWrapper>
-        {/* Job Details Hero */}
+        
         <GridSection className="pt-24 pb-32">
           <div className="absolute top-0 left-0 right-0 bottom-0 aether-dot-grid opacity-30 pointer-events-none" />
           <div className="px-6 md:px-12 lg:px-24 relative z-10">
@@ -71,12 +71,12 @@ export default function JobApplicationPage({
           </div>
         </GridSection>
 
-        {/* Content & Form Section */}
+        
         <GridSection borderBottom={true} className="bg-card/50">
           <div className="px-6 md:px-12 lg:px-24 py-24 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-24">
               
-              {/* Left Column: Job Details */}
+              
               <div className="lg:col-span-6 space-y-12">
                 <div className="gsap-reveal">
                   <h2 className="text-2xl md:text-3xl font-sans font-medium mb-6 text-foreground">
@@ -116,7 +116,7 @@ export default function JobApplicationPage({
                 </div>
               </div>
 
-              {/* Right Column: Application Form */}
+              
               <div className="lg:col-span-6">
                 <div className="bg-background border border-border p-8 md:p-12 rounded-3xl relative overflow-hidden group/card shadow-2xl shadow-black/5 sticky top-32">
                   <div className="absolute top-0 right-0 p-8 opacity-5">

@@ -20,7 +20,7 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
   return (
     <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px]">
       
-      {/* Article Hero */}
+      
       <GridSection className="pt-24 pb-32">
         <div className="absolute inset-0 aether-dot-grid opacity-30 pointer-events-none" />
         <div className="px-6 md:px-12 lg:px-24">
@@ -52,7 +52,7 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
         </div>
       </GridSection>
 
-      {/* Featured Image */}
+      
       <GridSection borderBottom={false} className="bg-card">
         <div className="px-6 md:px-12 lg:px-24 py-12 w-full">
           <div className="relative w-full aspect-[21/9] bg-muted overflow-hidden border border-border gsap-reveal">
@@ -68,7 +68,7 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
         </div>
       </GridSection>
 
-      {/* Article Content */}
+      
       <GridSection className="bg-background pt-24 pb-32">
         <div className="px-6 md:px-12 lg:px-24 w-full">
           <div className="max-w-3xl mx-auto">
@@ -103,7 +103,7 @@ export default function ArticlePage({ params }: { params: Promise<{ slug: string
             })}
           </div>
           
-          {/* Share / Footer */}
+          
           <ShareButtons title={article.title} />
         </div>
       </GridSection>

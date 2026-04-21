@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, forwardRef, useImperativeHandle, useState } from "react";
+import { useRef, useEffect, useCallback, forwardRef, useImperativeHandle, useState } from "react";
 
 const frameCount = 240;
 const currentFrame = (index: number) => 
@@ -18,7 +18,7 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
   const isMountedRef = useRef<boolean>(true);
   const [isReady, setIsReady] = useState(false);
 
-  const render = (index: number) => {
+  const render = useCallback((index: number) => {
     const canvas = canvasRef.current;
     const context = contextRef.current;
     if (!canvas || !context) return;
@@ -50,7 +50,7 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
 
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.drawImage(img, cx, cy, cw, ch);
-  };
+  }, []);
 
   useImperativeHandle(ref, () => ({
     updateProgress: (progress: number) => {
@@ -71,7 +71,6 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
     contextRef.current = context;
 
     const preloadImages = () => {
-      // Always ensure the first image is loaded
       if (!imagesRef.current[0]) {
         const firstImg = new window.Image();
         firstImg.src = currentFrame(1);
@@ -95,7 +94,7 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
         
         while (batchLoaded < maxBatch && i < frameCount) {
           if (!imagesRef.current[i]) {
-            // Optimization: skip some frames on mobile for faster initial load
+            
             if (step > 1 && i !== 0 && i !== frameCount - 1 && i % step !== 0) {
               i++;
               continue;
@@ -123,18 +122,23 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
           preloadObserver.disconnect();
         }
       },
-      { rootMargin: "400px" } // Preload earlier
+      { rootMargin: "400px" }
     );
 
     preloadObserver.observe(canvas);
 
     const handleResize = (entries: ResizeObserverEntry[]) => {
+      if (!isMountedRef.current) return;
       for (const entry of entries) {
         const { width, height } = entry.contentRect;
         if (width > 0 && height > 0) {
           canvas.width = width;
           canvas.height = height;
-          requestAnimationFrame(() => render(lastFrameRef.current));
+          requestAnimationFrame(() => {
+            if (isMountedRef.current) {
+              render(lastFrameRef.current);
+            }
+          });
         }
       }
     };
@@ -142,7 +146,7 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(canvas);
     
-    // Initial size
+    
     const rect = canvas.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
        canvas.width = rect.width;
@@ -155,7 +159,7 @@ const RoboCanvas = forwardRef<RoboCanvasHandle>((_props, ref) => {
       resizeObserver.disconnect();
       preloadObserver.disconnect();
     };
-  }, []);
+  }, [render]);
 
   return (
     <div className="w-full h-full relative bg-black">

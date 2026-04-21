@@ -5,13 +5,15 @@ import HeroSection from "@/components/aether/HeroSection";
 import SolutionsSection from "@/components/aether/SolutionsSection";
 import HorizontalScrollSection from "@/components/aether/HorizontalScrollSection";
 import ProofOfScaleSection from "@/components/aether/ProofOfScaleSection";
-import CaseStudySection from "@/components/aether/CaseStudySection";
+import dynamic from "next/dynamic";
 import InsightsSection from "@/components/aether/InsightsSection";
 
+const CaseStudySection = dynamic(
+  () => import("@/components/aether/CaseStudySection"),
+  { ssr: false }
+);
 
 export default function Home() {
-  // Initialize Lenis + GSAP animations globally on the page
-  
   return (
     <>
       <HeroSection />
@@ -20,9 +22,6 @@ export default function Home() {
       <ProofOfScaleSection />
       <CaseStudySection />
       <InsightsSection />
-
     </>
   );
 }
-
-

@@ -17,7 +17,7 @@ export default function FooterSection() {
   };
 
   return (
-    <footer className="bg-[#0a0b0f] text-white py-12 md:py-16 footer-section overflow-hidden">
+    <footer className="bg-surface-dark text-white py-12 md:py-16 footer-section overflow-hidden">
       <div className="aether-container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 mb-16 md:mb-24">
           

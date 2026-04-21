@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Icons } from "@/components/aether/icons";
 import { useState } from "react";
 
@@ -71,7 +70,7 @@ export function ShareButtons({ title }: ShareButtonsProps) {
             {copied ? (
               <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-mono py-1 px-2 rounded whitespace-nowrap animate-in fade-in slide-in-from-bottom-2">Copied!</span>
             ) : null}
-            <Icons.logo className="w-4 h-4 transition-transform group-hover:scale-110" />
+            <Icons.link className="w-4 h-4 transition-transform group-hover:scale-110" />
           </button>
         </div>
       </div>

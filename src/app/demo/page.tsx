@@ -12,7 +12,6 @@ export default function DemoPage() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    // Simulate API call
     setTimeout(() => {
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -22,7 +21,7 @@ export default function DemoPage() {
   return (
     <main className="min-h-screen bg-background relative selection:bg-primary selection:text-white pt-[72px] md:pt-[180px]">
       <HydrationSafeWrapper>
-        {/* Hero Section */}
+        
         <GridSection className="pt-24 pb-32">
           <div className="absolute top-0 left-0 right-0 bottom-0 aether-dot-grid opacity-30 pointer-events-none" />
           <div className="px-6 md:px-12 lg:px-24 relative z-10">
@@ -50,12 +49,12 @@ export default function DemoPage() {
           </div>
         </GridSection>
 
-        {/* Content Section */}
+        
         <GridSection borderBottom={true} className="bg-card/50">
           <div className="px-6 md:px-12 lg:px-24 py-24 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-24">
               
-              {/* Left Column: Info */}
+              
               <div className="lg:col-span-5 space-y-12">
                 <div className="gsap-reveal">
                   <h2 className="text-3xl md:text-4xl font-sans font-medium mb-8">
@@ -98,7 +97,7 @@ export default function DemoPage() {
                 </div>
               </div>
 
-              {/* Right Column: Form */}
+              
               <div className="lg:col-span-7">
                 <div className="bg-background border border-border p-8 md:p-12 rounded-3xl relative overflow-hidden group/card shadow-2xl shadow-black/5">
                   <div className="absolute top-0 right-0 p-8 opacity-5">

@@ -1,5 +1,3 @@
-// Shared navigation constants used across the application
-
 import type { NavItem } from '@/types';
 
 export const MAIN_NAV_ITEMS: NavItem[] = [

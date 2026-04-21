@@ -1,17 +1,4 @@
-export interface Article {
-  slug: string;
-  title: string;
-  category: string;
-  date: string;
-  excerpt: string;
-  image: string;
-  content: {
-    type: 'paragraph' | 'heading' | 'image' | 'list';
-    text?: string;
-    url?: string;
-    items?: string[];
-  }[];
-}
+import type { Article } from '@/types/article';
 
 export const ARTICLES: Article[] = [
   {
